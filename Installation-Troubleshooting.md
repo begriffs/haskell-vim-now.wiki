@@ -15,3 +15,7 @@ If you have others, get rid of them with `ghc-pkg unregister`.
 ### Stalled installation
 
 If the installation stops while building `ghc-mod` and uses the CPU but makes no progress then you're probably running it with too little memory. If you're using a virtual machine try bumping the memory to at least two gigabytes for the duration of the installation. If you cannot control the available memory, try creating a swap file as discussed [here](http://stackoverflow.com/a/13106205/3102996).
+
+### Vim can't infer any types
+
+Vim uses ghc-mod to analyze types in your source files. This relies on your project being built with Cabal's `--enable-test` flag. You may need to recreate your sandbox and rebuild with this option.
