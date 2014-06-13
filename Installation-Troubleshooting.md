@@ -19,3 +19,7 @@ If the installation stops while building `ghc-mod` and uses the CPU but makes no
 ### Vim can't infer any types
 
 Vim uses ghc-mod to analyze types in your source files. This relies on your project being built with Cabal's `--enable-test` flag. You may need to recreate your sandbox and rebuild with this option.
+
+### The type highlighting is misplaced
+
+This can happen if your source file uses tab indenting. The `ghc-mod` helper has its own idea of tab width and reports a specific character range for Vim to highlight. The solution is to either indent with spaces, or adjust your Vim tab width.
