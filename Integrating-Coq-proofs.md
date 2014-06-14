@@ -1,4 +1,4 @@
-To enable support for checking Coq proof checking, add this to your `vimrc.local`:
+To enable support for checking Coq proof checking, add the following to your `vimrc.local`, then run `:BundleUpdate`.
 
 ```viml
 " using Vundle for modules
