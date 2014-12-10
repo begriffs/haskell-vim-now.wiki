@@ -24,9 +24,10 @@ Vim uses ghc-mod to analyze types in your source files. This relies on your proj
 
 This can happen if your source file uses tab indenting. The `ghc-mod` helper has its own idea of tab width and reports a specific character range for Vim to highlight. The solution is to either indent with spaces, or adjust your Vim tab width.
 
-### OSX Yosemite - "need exuberant ctags", "program 'happy' version >=1.17 is required"
+### OSX Yosemite using homebrew
+#### "need exuberant ctags", "program 'happy' version >=1.17 is required", "ERROR: cannot verify www.haskell.org's certificate"
 
-Installing on OSX Yosemite (10.10.1) with XCode 6.1.1 and `ghc`, `cabal-install` and `vim` installed from [homebrew](http://brew.sh) had two issues for me, both can be addressed before attempting install. If you're doing a fresh install the `haskell-vim-now` installer will pull down and build a **lot** of haskell programs, you'll need to be patient.
+Installing on OSX Yosemite (10.10.1) with XCode 6.1.1 and `ghc`, `cabal-install` and `vim` installed from [homebrew](http://brew.sh) had three issues for me, both can be addressed before attempting install. If you're doing a fresh install the `haskell-vim-now` installer will pull down and build a **lot** of haskell programs, you'll need to be patient.
 
 Problem 1: the `ctags` included in XCode lacks exuberance:
 
@@ -38,8 +39,16 @@ Problem 2: cabal can't build `haskell-src-exts-1.16.0.1`, it's un-`happy`:
 
     Failed to install haskell-src-exts-1.16.0.1
     setup-Simple-Cabal-1.20.0.2-x86_64-osx-ghc-7.8.3: The program 'happy' version >=1.17 is required but it could not be found.
+
+Problem 3: `wget` (called by `hoogle`) complains about `haskell.org`'s certificate
+
+    Downloading downloads/base.txt
+    # base.txt (for downloads/base.txt)
+    ERROR: cannot verify www.haskell.org's certificate, issued by '/C=BE/O=GlobalSign nv-sa/CN=GlobalSign Domainn Validation CA - SHA256 - G2':
+      Issued certificate has expired.
+    To connect to www.haskell.org insecurely, use `--no-check-certificate'.
  
-Avoid both issues by pre-installing these items:
+Avoid issues 1 & 2 by pre-installing these items:
 
     $ brew install ctags
      [...]
@@ -48,4 +57,14 @@ Avoid both issues by pre-installing these items:
      [...]
     Installed happy-1.19.4
 
-Then run (or re-run) the install script as per instructions.
+Issue 3 has something to do with wget versions. **Temporary** fix is to tell `wget` not to check certificates by adding this line to your `~/.wgetrc` file (don't leave it in this slack mode):
+
+    check_certificate = off
+    
+When ready run (or re-run) the install script as per install instructions.
+
+You can re-run the `hoogle` database build with:
+
+    $ ~/.haskell-vim-now/bin/hoogle data
+
+Remember to return your `~/.wgetrc` file to its normal state.
