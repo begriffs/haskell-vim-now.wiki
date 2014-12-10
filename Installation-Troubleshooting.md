@@ -4,11 +4,10 @@ The trickiest part of the installation is building the shared binaries like `cod
 
 To see what packages you have installed, run `ghc-pkg list`. You shouldn't have more than these base packages installed globally:
 
-     Cabal, array, base, bin-package-db, binary, bytestring,
-containers, deepseq, directory, filepath, ghc, ghc-prim,
-haskell2010, haskell98, hoopl, hpc, integer-gmp, old-locale,
-old-time, pretty, process, rts, template-haskell, time,
-transformers, unix
+    Cabal, array, base, bin-package-db, binary, bytestring, containers, 
+    deepseq, directory, filepath, ghc, ghc-prim, haskell2010, haskell98, 
+    hoopl, hpc, integer-gmp, old-locale, old-time, pretty, process, rts, 
+    template haskell, time, transformers, unix
 
 If you have others, get rid of them with `ghc-pkg unregister`.
 
@@ -25,7 +24,9 @@ Vim uses ghc-mod to analyze types in your source files. This relies on your proj
 This can happen if your source file uses tab indenting. The `ghc-mod` helper has its own idea of tab width and reports a specific character range for Vim to highlight. The solution is to either indent with spaces, or adjust your Vim tab width.
 
 ### OSX Yosemite using homebrew
-#### "need exuberant ctags", "program 'happy' version >=1.17 is required", "ERROR: cannot verify www.haskell.org's certificate"
+##### "need exuberant ctags"
+##### "program 'happy' version >=1.17 is required"
+##### "ERROR: cannot verify www.haskell.org's certificate"
 
 Installing on OSX Yosemite (10.10.1) with XCode 6.1.1 and `ghc`, `cabal-install` and `vim` installed from [homebrew](http://brew.sh) had three issues for me, both can be addressed before attempting install. If you're doing a fresh install the `haskell-vim-now` installer will pull down and build a **lot** of haskell programs, you'll need to be patient.
 
@@ -57,13 +58,13 @@ Avoid issues 1 & 2 by pre-installing these items:
      [...]
     Installed happy-1.19.4
 
-Issue 3 has something to do with wget versions. **Temporary** fix is to tell `wget` not to check certificates by adding this line to your `~/.wgetrc` file (don't leave it in this slack mode):
+Issue 3 has something to do with `wget` versions, apparently. **Temporary** fix is to tell `wget` not to check certificates by adding this line to your `~/.wgetrc` file (don't leave it in this slack mode):
 
     check_certificate = off
     
 When ready run (or re-run) the install script as per install instructions.
 
-You can re-run the `hoogle` database build with:
+You can re-run just the final the `hoogle` database build with:
 
     $ ~/.haskell-vim-now/bin/hoogle data
 
