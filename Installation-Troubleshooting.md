@@ -69,3 +69,8 @@ You can re-run just the final the `hoogle` database build with:
     $ ~/.haskell-vim-now/bin/hoogle data
 
 Remember to return your `~/.wgetrc` file to its normal state.
+
+
+### Using stack
+
+`stack install ghc-mod` is a quick and easy alternative for installing `ghc-mod`
