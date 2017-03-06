@@ -5,3 +5,6 @@ as I typed **,ht** under a function to see it's type, `ghc-mod` was not able to 
 I hope these information will be helpful for people like me who are just trying to learn Haskell.
 
 Thanks and regards.
+
+---
+Related issues: [#233](https://github.com/begriffs/haskell-vim-now/issues/233), [#231](https://github.com/begriffs/haskell-vim-now/issues/231)
