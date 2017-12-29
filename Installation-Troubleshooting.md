@@ -1,6 +1,6 @@
 ### Cabal build errors
 
-The trickiest part of the installation is building the shared binaries like `codex` and `goc-mod`. Although the installer builds them each in their own Cabal sandbox it can run into problems if there are too many packages installed globally. Global packages are shared with sandboxes and affect the Cabal planner.
+The trickiest part of the installation is building the shared binaries like `codex` and `ghc-mod`. Although the installer builds them each in their own Cabal sandbox it can run into problems if there are too many packages installed globally. Global packages are shared with sandboxes and affect the Cabal planner.
 
 To see what packages you have installed, run `ghc-pkg list`. You shouldn't have more than these base packages installed globally:
 
